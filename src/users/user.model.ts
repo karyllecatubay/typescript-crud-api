@@ -1,5 +1,6 @@
 import { DataTypes, Model, Optional } from 'sequelize';
 import type { Sequelize } from 'sequelize';
+import { Role } from '../_helpers/role';
 
 export interface UserAttributes {
   id: number;
@@ -9,6 +10,7 @@ export interface UserAttributes {
   firstName: string;
   lastName: string;
   role: string;
+  verified: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -26,6 +28,7 @@ export class User
   public firstName!: string;
   public lastName!: string;
   public role!: string;
+  public verified!: boolean;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
 }
@@ -33,44 +36,51 @@ export class User
 export default function (sequelize: Sequelize): typeof User {
   User.init({
     id: { 
-        type: DataTypes.INTEGER, 
-        autoIncrement: true, 
-        primaryKey: true 
+      type: DataTypes.INTEGER, 
+      autoIncrement: true, 
+      primaryKey: true 
     },
     email: { 
-        type: DataTypes.STRING, 
-        allowNull: false, 
-        unique: true 
+      type: DataTypes.STRING, 
+      allowNull: false, 
+      unique: true 
     },
     passwordHash: { 
-        type: DataTypes.STRING, 
-        allowNull: false 
+      type: DataTypes.STRING, 
+      allowNull: false 
     },
     title: { 
-        type: DataTypes.STRING, 
-        allowNull: false 
+      type: DataTypes.STRING, 
+      allowNull: false,
+      defaultValue: ''
     },
     firstName: { 
-        type: DataTypes.STRING, 
-        allowNull: false 
+      type: DataTypes.STRING, 
+      allowNull: false 
     },
     lastName: { 
-        type: DataTypes.STRING, 
-        allowNull: false 
+      type: DataTypes.STRING, 
+      allowNull: false 
     },
     role: { 
-        type: DataTypes.STRING, 
-        allowNull: false 
+      type: DataTypes.STRING, 
+      allowNull: false,
+      defaultValue: Role.User
+    },
+    verified: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true
     },
     createdAt: { 
-        type: DataTypes.DATE, 
-        allowNull: false, 
-        defaultValue: DataTypes.NOW 
+      type: DataTypes.DATE, 
+      allowNull: false, 
+      defaultValue: DataTypes.NOW 
     },
     updatedAt: { 
-        type: DataTypes.DATE, 
-        allowNull: false, 
-        defaultValue: DataTypes.NOW 
+      type: DataTypes.DATE, 
+      allowNull: false, 
+      defaultValue: DataTypes.NOW 
     },
   }, 
   {
@@ -79,14 +89,13 @@ export default function (sequelize: Sequelize): typeof User {
     tableName: 'users',
     timestamps: true,
     defaultScope: { 
-        attributes: { exclude: ['passwordHash'] } 
+      attributes: { exclude: ['passwordHash'] } 
     },
     scopes: { 
-        withHash: { 
-            attributes: { include: ['passwordHash'] } 
-        } 
+      withHash: { 
+        attributes: { include: ['passwordHash'] } 
+      } 
     }
-  })
-  ;
+  });
   return User;
 }

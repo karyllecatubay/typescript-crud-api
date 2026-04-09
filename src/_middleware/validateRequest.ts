@@ -6,10 +6,7 @@ export function validateRequest(
   next: NextFunction,
   schema: Joi.ObjectSchema
 ): void {
-  const options = { abortEarly: false, 
-    allowUnknown: true, 
-    stripUnknown: true 
-};
+  const options = { abortEarly: false, allowUnknown: true, stripUnknown: true };
 
   const { error, value } = schema.validate(req.body, options);
   

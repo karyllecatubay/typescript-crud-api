@@ -13,7 +13,11 @@
     "paths": {
       "_helpers/*": ["_helpers/*"],
       "_middleware/*": ["_middleware/*"],
-      "users/*": ["users/*"]
+      "users/*": ["users/*"],
+      "employees/*": ["employees/*"],
+      "departments/*": ["departments/*"],
+      "requests/*": ["requests/*"],
+      "auth/*": ["auth/*"]
     }
   },
   "include": ["src/**/*"],
